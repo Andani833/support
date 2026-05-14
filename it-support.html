@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeskAssist — IT Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-200: #85B7EB;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --blue-900: #042C53;
+    --green-50: #EAF3DE;
+    --green-600: #3B6D11;
+    --amber-50: #FAEEDA;
+    --amber-600: #854F0B;
+    --purple-50: #EEEDFE;
+    --purple-600: #534AB7;
+    --coral-50: #FAECE7;
+    --coral-600: #993C1D;
+    --teal-50: #E1F5EE;
+    --teal-600: #0F6E56;
+    --red-50: #FCEBEB;
+    --red-600: #A32D2D;
+    --bg: #F7F6F2;
+    --surface: #FFFFFF;
+    --surface2: #F1EFE8;
+    --text: #1A1917;
+    --text2: #5F5E5A;
+    --text3: #888780;
+    --border: rgba(0,0,0,0.10);
+    --border2: rgba(0,0,0,0.18);
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--blue-600);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-mark i { color: #fff; font-size: 17px; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover { background: var(--surface2); color: var(--text); }
+  .nav-links a.active { background: var(--blue-50); color: var(--blue-600); font-weight: 500; }
+  .nav-right { display: flex; align-items: center; gap: 8px; }
+  .nav-icon-btn {
+    width: 34px; height: 34px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text2);
+    transition: background 0.15s;
+    position: relative;
+  }
+  .nav-icon-btn:hover { background: var(--surface2); }
+  .notif-dot {
+    width: 7px; height: 7px;
+    background: var(--blue-600);
+    border-radius: 50%;
+    position: absolute;
+    top: 6px; right: 7px;
+    border: 1.5px solid var(--surface);
+  }
+  .avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--blue-600);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  /* LAYOUT */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 24px 60px; }
+
+  /* HERO */
+  .hero {
+    padding: 52px 0 36px;
+    text-align: center;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--green-50);
+    color: var(--green-600);
+    padding: 5px 12px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+  }
+  .status-pill .dot-pulse {
+    width: 7px; height: 7px;
+    background: var(--green-600);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span { color: var(--blue-600); }
+  .hero p {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 400px;
+    margin: 0 auto 28px;
+  }
+  .search-wrap {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .search-wrap i.ti-search {
+    padding: 0 14px;
+    font-size: 17px;
+    color: var(--text3);
+    display: flex; align-items: center;
+  }
+  .search-wrap input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    outline: none;
+  }
+  .search-wrap input::placeholder { color: var(--text3); }
+  .search-btn {
+    margin: 5px;
+    padding: 8px 18px;
+    background: var(--blue-600);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: background 0.15s;
+  }
+  .search-btn:hover { background: var(--blue-800); }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 18px 12px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item .val {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-item .lbl {
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* SECTION */
+  .section-head { margin-bottom: 16px; }
+  .section-head h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .section-head p { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  /* SERVICE CARDS */
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 600px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .service-card:hover {
+    border-color: var(--border2);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    transform: translateY(-1px);
+  }
+  .svc-icon {
+    width: 40px; height: 40px;
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .svc-icon i { font-size: 20px; }
+  .service-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .service-card p { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .svc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .svc-footer span { font-size: 11px; color: var(--text3); }
+  .svc-footer i { font-size: 13px; color: var(--text3); }
+
+  /* TWO COL LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* TICKET FORM */
+  .ticket-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+  }
+  .ticket-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .ticket-card .sub { font-size: 13px; color: var(--text2); margin-bottom: 18px; }
+  .form-group { margin-bottom: 10px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  label { display: block; font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 5px; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(24,95,165,0.1); }
+  textarea { resize: vertical; min-height: 90px; }
+  .priority-row { display: flex; gap: 8px; margin-bottom: 14px; }
+  .priority-btn {
+    flex: 1;
+    padding: 7px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text2);
+  }
+  .priority-btn.low.active { background: var(--green-50); border-color: var(--green-600); color: var(--green-600); font-weight: 500; }
+  .priority-btn.medium.active { background: var(--amber-50); border-color: var(--amber-600); color: var(--amber-600); font-weight: 500; }
+  .priority-btn.high.active { background: var(--red-50); border-color: var(--red-600); color: var(--red-600); font-weight: 500; }
+  .submit-btn {
+    width: 100%;
+    padding: 11px;
+    background: var(--blue-600);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.15s;
+    margin-top: 4px;
+  }
+  .submit-btn:hover { background: var(--blue-800); }
+
+  /* RECENT TICKETS */
+  .tickets-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .tickets-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tickets-card-header h3 { font-size: 14px; font-weight: 600; }
+  .view-all { font-size: 12px; color: var(--blue-600); text-decoration: none; display: flex; align-items: center; gap: 3px; }
+  .ticket-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .ticket-item:last-child { border-bottom: none; }
+  .ticket-item:hover { background: var(--surface2); }
+  .ticket-num {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text3);
+    min-width: 46px;
+  }
+  .ticket-body { flex: 1; min-width: 0; }
+  .ticket-title { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticket-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+  .badge-open { background: var(--blue-50); color: var(--blue-600); }
+  .badge-pending { background: var(--amber-50); color: var(--amber-600); }
+  .badge-resolved { background: var(--green-50); color: var(--green-600); }
+  .badge-closed { background: var(--surface2); color: var(--text3); }
+
+  /* KB SECTION */
+  .kb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .kb-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .kb-item:hover { border-color: var(--border2); background: var(--surface2); }
+  .kb-item i.ti { font-size: 18px; color: var(--blue-600); flex-shrink: 0; }
+  .kb-item .kb-text .t { font-size: 13px; font-weight: 500; }
+  .kb-item .kb-text .s { font-size: 12px; color: var(--text3); margin-top: 1px; }
+
+  /* CONTACT BANNER */
+  .contact-banner {
+    background: var(--blue-900);
+    border-radius: var(--radius-lg);
+    padding: 28px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .contact-banner h2 { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .contact-banner p { font-size: 13px; color: var(--blue-200); }
+  .contact-actions { display: flex; gap: 10px; flex-shrink: 0; }
+  .cb-btn {
+    padding: 9px 18px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 7px;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .cb-primary { background: #fff; color: var(--blue-900); border: none; }
+  .cb-primary:hover { background: var(--blue-50); }
+  .cb-secondary { background: transparent; color: var(--blue-50); border: 1px solid rgba(255,255,255,0.25); }
+  .cb-secondary:hover { background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text3);
+    background: var(--surface);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer .ft-links { display: flex; gap: 20px; }
+  footer .ft-links a { color: var(--text3); text-decoration: none; }
+  footer .ft-links a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark"><i class="ti ti-shield-check"></i></div>
+    DeskAssist
+  </a>
+  <div class="nav-links">
+    <a href="#" class="active">Home</a>
+    <a href="#">Knowledge base</a>
+    <a href="#">My tickets</a>
+    <a href="#">Status</a>
+    <a href="#">Admin</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon-btn" title="Notifications">
+      <i class="ti ti-bell" style="font-size:17px"></i>
+      <span class="notif-dot"></span>
+    </button>
+    <button class="nav-icon-btn" title="Settings">
+      <i class="ti ti-settings" style="font-size:17px"></i>
+    </button>
+    <div class="avatar" title="My Profile">JD</div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="status-pill">
+      <div class="dot-pulse"></div>
+      All systems operational
+    </div>
+    <h1>How can we <span>help you</span> today?</h1>
+    <p>Search our knowledge base, submit a ticket, or browse common issues below.</p>
+    <div class="search-wrap">
+      <i class="ti ti-search" style="padding: 0 14px; font-size: 17px; color: var(--text3); display: flex; align-items: center;"></i>
+      <input type="text" placeholder="Search help articles, guides, FAQs…" id="searchInput" />
+      <button class="search-btn" onclick="doSearch()">
+        <i class="ti ti-arrow-right"></i> Search
+      </button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="val">98%</div>
+      <div class="lbl">Resolution rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="val">&lt; 2h</div>
+      <div class="lbl">Avg. response</div>
+    </div>
+    <div class="stat-item">
+      <div class="val">24 / 7</div>
+      <div class="lbl">Support hours</div>
+    </div>
+    <div class="stat-item">
+      <div class="val">4.9 ★</div>
+      <div class="lbl">Satisfaction</div>
+    </div>
+    <div class="stat-item">
+      <div class="val">1,240</div>
+      <div class="lbl">Articles</div>
+    </div>
+  </div>
+
+  <!-- COMMON ISSUES -->
+  <div class="section-head">
+    <h2>Common issues</h2>
+    <p>Click any category to open a ticket or find a guide.</p>
+  </div>
+  <div class="service-grid">
+    <a class="service-card" href="#ticket-form" onclick="setCategory('Access & security')">
+      <div class="svc-icon" style="background:var(--blue-50)"><i class="ti ti-lock" style="color:var(--blue-600)"></i></div>
+      <h3>Password & access</h3>
+      <p>Reset credentials, unlock accounts, or request new access.</p>
+      <div class="svc-footer"><span>42 articles</span><i class="ti ti-arrow-right"></i></div>
+    </a>
+    <a class="service-card" href="#ticket-form" onclick="setCategory('Network / VPN')">
+      <div class="svc-icon" style="background:var(--green-50)"><i class="ti ti-wifi" style="color:var(--green-600)"></i></div>
+      <h3>VPN & network</h3>
+      <p>Connectivity issues, VPN setup, slow speeds, or Wi-Fi drops.</p>
+      <div class="svc-footer"><span>31 articles</span><i class="ti ti-arrow-right"></i></div>
+    </a>
+    <a class="service-card" href="#ticket-form" onclick="setCategory('Hardware')">
+      <div class="svc-icon" style="background:var(--amber-50)"><i class="ti ti-device-laptop" style="color:var(--amber-600)"></i></div>
+      <h3>Device & hardware</h3>
+      <p>New device setup, peripherals, repairs, and replacements.</p>
+      <div class="svc-footer"><span>28 articles</span><i class="ti ti-arrow-right"></i></div>
+    </a>
+    <a class="service-card" href="#ticket-form" onclick="setCategory('Software')">
+      <div class="svc-icon" style="background:var(--purple-50)"><i class="ti ti-apps" style="color:var(--purple-600)"></i></div>
+      <h3>Software & licenses</h3>
+      <p>Install apps, request licenses, fix crashes and errors.</p>
+      <div class="svc-footer"><span>57 articles</span><i class="ti ti-arrow-right"></i></div>
+    </a>
+    <a class="service-card" href="#ticket-form" onclick="setCategory('Email & calendar')">
+      <div class="svc-icon" style="background:var(--coral-50)"><i class="ti ti-mail" style="color:var(--coral-600)"></i></div>
+      <h3>Email & calendar</h3>
+      <p>Outlook setup, mail sync issues, shared calendars.</p>
+      <div class="svc-footer"><span>19 articles</span><i class="ti ti-arrow-right"></i></div>
+    </a>
+    <a class="service-card" href="#ticket-form" onclick="setCategory('Other')">
+      <div class="svc-icon" style="background:var(--teal-50)"><i class="ti ti-headset" style="color:var(--teal-600)"></i></div>
+      <h3>Talk to IT</h3>
+      <p>Can't find your issue? Connect directly with our support team.</p>
+      <div class="svc-footer"><span>Live support</span><i class="ti ti-arrow-right"></i></div>
+    </a>
+  </div>
+
+  <!-- TWO COLUMN: TICKET FORM + RECENT TICKETS -->
+  <div class="two-col" id="ticket-form">
+
+    <!-- TICKET FORM -->
+    <div class="ticket-card">
+      <h3>Submit a support ticket</h3>
+      <p class="sub">We'll get back to you within 2 hours.</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Full name</label>
+          <input type="text" id="fname" placeholder="Jane Doe" />
+        </div>
+        <div class="form-group">
+          <label for="empid">Employee ID</label>
+          <input type="text" id="empid" placeholder="EMP-00123" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Work email</label>
+        <input type="email" id="email" placeholder="jane@company.com" />
+      </div>
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="">Select a category…</option>
+          <option>Password &amp; access</option>
+          <option>Network / VPN</option>
+          <option>Hardware</option>
+          <option>Software</option>
+          <option>Email &amp; calendar</option>
+          <option>Access &amp; security</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Priority</label>
+        <div class="priority-row">
+          <button class="priority-btn low" onclick="setPriority('low', this)">🟢 Low</button>
+          <button class="priority-btn medium active" onclick="setPriority('medium', this)">🟡 Medium</button>
+          <button class="priority-btn high" onclick="setPriority('high', this)">🔴 High</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="summary">Summary</label>
+        <input type="text" id="summary" placeholder="Brief title of your issue" />
+      </div>
+      <div class="form-group">
+        <label for="details">Details</label>
+        <textarea id="details" placeholder="Describe your issue, steps to reproduce, and any error messages…"></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitTicket()">
+        <i class="ti ti-send"></i> Submit ticket
+      </button>
+    </div>
+
+    <!-- RECENT TICKETS -->
+    <div>
+      <div class="section-head">
+        <h2>Recent tickets</h2>
+        <p>Your last submitted support requests.</p>
+      </div>
+      <div class="tickets-card">
+        <div class="tickets-card-header">
+          <h3>My tickets</h3>
+          <a class="view-all" href="#">View all <i class="ti ti-arrow-right" style="font-size:12px"></i></a>
+        </div>
+        <div class="ticket-item">
+          <span class="ticket-num">#4821</span>
+          <div class="ticket-body">
+            <div class="ticket-title">VPN drops on reconnect after sleep</div>
+            <div class="ticket-meta">Network / VPN · opened 2h ago</div>
+          </div>
+          <span class="badge badge-open">Open</span>
+        </div>
+        <div class="ticket-item">
+          <span class="ticket-num">#4807</span>
+          <div class="ticket-body">
+            <div class="ticket-title">License request — Adobe Creative Cloud</div>
+            <div class="ticket-meta">Software · opened 1d ago</div>
+          </div>
+          <span class="badge badge-pending">Pending</span>
+        </div>
+        <div class="ticket-item">
+          <span class="ticket-num">#4799</span>
+          <div class="ticket-body">
+            <div class="ticket-title">Printer not found on office network</div>
+            <div class="ticket-meta">Hardware · resolved 3d ago</div>
+          </div>
+          <span class="badge badge-resolved">Resolved</span>
+        </div>
+        <div class="ticket-item">
+          <span class="ticket-num">#4781</span>
+          <div class="ticket-body">
+            <div class="ticket-title">Outlook calendar not syncing with Teams</div>
+            <div class="ticket-meta">Email &amp; calendar · resolved 1w ago</div>
+          </div>
+          <span class="badge badge-resolved">Resolved</span>
+        </div>
+        <div class="ticket-item">
+          <span class="ticket-num">#4762</span>
+          <div class="ticket-body">
+            <div class="ticket-title">Password reset — SAP access</div>
+            <div class="ticket-meta">Access &amp; security · closed 2w ago</div>
+          </div>
+          <span class="badge badge-closed">Closed</span>
+        </div>
+      </div>
+
+      <!-- KB QUICK LINKS -->
+      <div class="section-head" style="margin-top:24px">
+        <h2>Quick guides</h2>
+        <p>Most viewed articles this week.</p>
+      </div>
+      <div class="kb-grid">
+        <a class="kb-item" href="#">
+          <i class="ti ti-key"></i>
+          <div class="kb-text">
+            <div class="t">Reset your password</div>
+            <div class="s">2 min read</div>
+          </div>
+        </a>
+        <a class="kb-item" href="#">
+          <i class="ti ti-network"></i>
+          <div class="kb-text">
+            <div class="t">Connect to VPN</div>
+            <div class="s">3 min read</div>
+          </div>
+        </a>
+        <a class="kb-item" href="#">
+          <i class="ti ti-device-desktop"></i>
+          <div class="kb-text">
+            <div class="t">Set up new device</div>
+            <div class="s">5 min read</div>
+          </div>
+        </a>
+        <a class="kb-item" href="#">
+          <i class="ti ti-printer"></i>
+          <div class="kb-text">
+            <div class="t">Add a network printer</div>
+            <div class="s">4 min read</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT BANNER -->
+  <div class="contact-banner">
+    <div>
+      <h2>Need urgent help?</h2>
+      <p>Our team is available 24/7 for critical issues and emergencies.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="cb-btn cb-primary" href="tel:+18005550000">
+        <i class="ti ti-phone"></i> Call support
+      </a>
+      <a class="cb-btn cb-secondary" href="mailto:it@company.com">
+        <i class="ti ti-mail"></i> Send email
+      </a>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<footer>
+  <span>© 2026 DeskAssist IT Support · v2.4.1</span>
+  <div class="ft-links">
+    <a href="#">Privacy policy</a>
+    <a href="#">Status page</a>
+    <a href="#">Knowledge base</a>
+    <a href="#">Contact us</a>
+  </div>
+</footer>
+
+<script>
+  function setPriority(level, btn) {
+    document.querySelectorAll('.priority-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function setCategory(cat) {
+    const sel = document.getElementById('category');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === cat || sel.options[i].text === cat) {
+        sel.selectedIndex = i;
+        break;
+      }
+    }
+  }
+
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) alert('Searching for: "' + q + '"\n\n(Connect to your knowledge base API to show real results.)');
+  }
+
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  function submitTicket() {
+    const name = document.getElementById('fname').value.trim();
+    const summary = document.getElementById('summary').value.trim();
+    if (!name || !summary) {
+      alert('Please fill in at least your name and a summary before submitting.');
+      return;
+    }
+    const ticketNum = '#' + (Math.floor(Math.random() * 900) + 4900);
+    alert('✅ Ticket ' + ticketNum + ' submitted successfully!\n\nWe'll follow up at your work email within 2 hours.');
+    document.getElementById('fname').value = '';
+    document.getElementById('empid').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('summary').value = '';
+    document.getElementById('details').value = '';
+    document.getElementById('category').selectedIndex = 0;
+  }
+</script>
+</body>
+</html>
